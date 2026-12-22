@@ -32,8 +32,6 @@
 #include <stdlib.h>
 #include <openssl/evp.h>
 #include <mosquitto.h>
-#include <mosquitto_broker.h>
-#include <mosquitto_plugin.h>
 #include <fnmatch.h>
 #include <time.h>
 
@@ -509,7 +507,7 @@ int mosquitto_auth_unpwd_check(void *userdata, const char *username, const char 
 	struct userdata *ud = (struct userdata *)userdata;
 	struct backend_p **bep;
 	char *phash = NULL, *backend_name = NULL;
-	int match, authenticated = false, nord, granted, rc, has_error = false;
+	int match, authenticated = false, granted, rc, has_error = false;
 
 	if (!username || !*username || !password || !*password)
 		return MOSQ_DENY_AUTH;
@@ -540,7 +538,7 @@ int mosquitto_auth_unpwd_check(void *userdata, const char *username, const char 
 		return granted;
 	}
 
-	for (nord = 0, bep = ud->be_list; bep && *bep; bep++, nord++) {
+	for (bep = ud->be_list; bep && *bep; bep++) {
 		struct backend_p *b = *bep;
 
 		_log(LOG_DEBUG, "** checking backend %s", b->name);
